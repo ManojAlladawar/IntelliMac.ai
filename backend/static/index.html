@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliMac.ai — Autonomous SDLC Multi-Agent Platform</title>
+    <!-- Google Fonts Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome 6 Pro Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS (utility classes used throughout the UI) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailored Glassmorphism CSS -->
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen">
+    <div id="app" class="flex flex-col min-h-screen">
+        
+        <!-- Top Glass Navigation Header -->
+        <header class="header-glass sticky top-0 z-40 border-b border-slate-800/80 px-6 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                    <i class="fa-solid fa-brain text-white text-lg"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-100 to-indigo-300 tracking-tight">
+                            IntelliMac<span class="text-indigo-400">.ai</span>
+                        </h1>
+                        <span class="px-2 py-0.5 text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 rounded border border-indigo-500/30">
+                            LangGraph v1.2
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-400 font-medium">Autonomous SDLC Multi-Agent Platform</p>
+                </div>
+            </div>
+
+            <!-- Quick Preset Idea Buttons -->
+            <div class="hidden lg:flex items-center gap-2 bg-slate-900/60 p-1.5 rounded-xl border border-slate-800">
+                <span class="text-xs text-slate-400 font-medium px-2">Presets:</span>
+                <button onclick="loadPreset('food')" class="btn-preset">
+                    <i class="fa-solid fa-utensils text-indigo-400"></i> Food Delivery App
+                </button>
+                <button onclick="loadPreset('banking')" class="btn-preset">
+                    <i class="fa-solid fa-building-columns text-emerald-400"></i> Online Banking
+                </button>
+                <button onclick="loadPreset('trading')" class="btn-preset">
+                    <i class="fa-solid fa-chart-line text-cyan-400"></i> Algorithmic Trader
+                </button>
+            </div>
+
+            <!-- Header Action Controls -->
+            <div class="flex items-center gap-4">
+                <div class="relative hidden md:block">
+                    <button onclick="toggleProjectHistory()" id="history-btn" class="btn-secondary flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-xs"></i> History
+                    </button>
+                    <div id="project-history-dropdown" class="hidden absolute right-0 mt-2 w-72 card-glass p-2 z-50 max-h-80 overflow-y-auto"></div>
+                </div>
+                <div id="llm-provider-badge" class="badge-status status-idle hidden" title="LLM engine powering all agents">
+                    <span class="status-dot"></span>
+                    <span id="llm-provider-text">Local Engine</span>
+                </div>
+                <div id="project-status-badge" class="badge-status status-idle">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Ready</span>
+                </div>
+                <button onclick="openNewProjectModal()" class="btn-primary flex items-center gap-2">
+                    <i class="fa-solid fa-plus text-xs"></i> New Application Idea
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 max-w-7xl w-full mx-auto p-6 space-y-6">
+            
+            <!-- LangGraph Interactive State Machine Visualizer -->
+            <section class="card-glass p-5">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
+                        <i class="fa-solid fa-diagram-project text-indigo-400"></i> LangGraph Orchestration Flow Engine
+                    </h2>
+                    <div class="flex items-center gap-2 text-xs text-slate-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span>State Machine Active</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" id="workflow-nodes">
+                    <div class="node-step active" id="node-analyze">
+                        <div class="node-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <div class="node-title">1. Requirement Analysis</div>
+                        <div class="node-agent">Analyst Agent</div>
+                    </div>
+                    <div class="node-step" id="node-clarify">
+                        <div class="node-icon"><i class="fa-solid fa-comments"></i></div>
+                        <div class="node-title">2. Clarification Loop</div>
+                        <div class="node-agent">Human Gate</div>
+                    </div>
+                    <div class="node-step" id="node-generate_srs">
+                        <div class="node-icon"><i class="fa-solid fa-file-contract"></i></div>
+                        <div class="node-title">3. SRS Generation</div>
+                        <div class="node-agent">SRS Agent</div>
+                    </div>
+                    <div class="node-step" id="node-stakeholder_review">
+                        <div class="node-icon"><i class="fa-solid fa-user-check"></i></div>
+                        <div class="node-title">4. Stakeholder Review</div>
+                        <div class="node-agent">Refinement Agent</div>
+                    </div>
+                    <div class="node-step" id="node-plan_tasks">
+                        <div class="node-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="node-title">5. Task Planning</div>
+                        <div class="node-agent">Planner Agent</div>
+                    </div>
+                    <div class="node-step" id="node-generate_code">
+                        <div class="node-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <div class="node-title">6. Dev Agents & RAG</div>
+                        <div class="node-agent">Multi-Dev Team</div>
+                    </div>
+                    <div class="node-step" id="node-completed">
+                        <div class="node-icon"><i class="fa-solid fa-box-archive"></i></div>
+                        <div class="node-title">7. Generated Project</div>
+                        <div class="node-agent">Repository</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Landing Empty State (shown until a project is active) -->
+            <section id="workspace-empty-state" class="card-glass p-10">
+                <div class="flex flex-col items-center justify-center text-center py-8">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-400 flex items-center justify-center shadow-xl shadow-indigo-500/30 mb-5">
+                        <i class="fa-solid fa-bolt text-white text-2xl"></i>
+                    </div>
+                    <h2 class="text-lg font-extrabold text-slate-100 mb-2">Launch a software idea to start the SDLC pipeline</h2>
+                    <p class="text-sm text-slate-400 max-w-xl leading-relaxed mb-6">
+                        IntelliMac.ai will analyze your idea, ask clarifying questions, compile a formal SRS,
+                        route it through stakeholder review & approval, and generate a complete multi-service repository.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="openNewProjectModal()" class="btn-primary flex items-center gap-2">
+                            <i class="fa-solid fa-plus text-xs"></i> New Application Idea
+                        </button>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs text-slate-500 font-medium">Try a preset:</span>
+                            <button onclick="loadPreset('food')" class="btn-preset">
+                                <i class="fa-solid fa-utensils text-indigo-400"></i> Food Delivery
+                            </button>
+                            <button onclick="loadPreset('banking')" class="btn-preset">
+                                <i class="fa-solid fa-building-columns text-emerald-400"></i> Online Banking
+                            </button>
+                            <button onclick="loadPreset('trading')" class="btn-preset">
+                                <i class="fa-solid fa-chart-line text-cyan-400"></i> Algorithmic Trader
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Workspace Grid -->
+            <div id="workspace-main" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Left Column (2 cols): SRS Workspace, Tasks, Code Viewer -->
+                <div class="lg:col-span-2 space-y-6">
+
+                    <!-- Stakeholder Approval Banner Gate -->
+                    <div id="approval-banner" class="hidden card-glass p-5 border-l-4 border-amber-500 bg-amber-950/30 shadow-lg shadow-amber-900/10">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h3 class="text-sm font-bold text-amber-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-shield-halved text-base"></i> Human-in-the-Loop Approval Gate Active
+                                </h3>
+                                <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                                    Review SRS requirements below. You can submit custom modifications (e.g., changing Payment Gateway to Razorpay). Click Approve to proceed to task planning and multi-agent code generation.
+                                </p>
+                            </div>
+                            <button onclick="approveProject()" class="btn-success whitespace-nowrap self-start sm:self-center">
+                                <i class="fa-solid fa-check-double mr-1"></i> Approve SRS & Build Project
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- SRS Document Editor Card -->
+                    <div class="card-glass p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-4 border-b border-slate-800 gap-3">
+                            <div>
+                                <div class="flex items-center gap-3">
+                                    <h2 class="text-base font-extrabold text-slate-100" id="srs-project-title">
+                                        Software Requirement Specification (SRS)
+                                    </h2>
+                                    <span class="px-2.5 py-0.5 rounded text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30" id="srs-version-tag">
+                                        v1.0
+                                    </span>
+                                </div>
+                                <p class="text-xs text-slate-400 mt-1" id="srs-summary-text">
+                                    Start a new project or select a preset to analyze requirements.
+                                </p>
+                            </div>
+                            
+                            <!-- SRS Section Tabs -->
+                            <div class="flex flex-wrap gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+                                <button onclick="switchSrsTab('summary')" class="tab-btn active" id="tab-btn-summary">Overview</button>
+                                <button onclick="switchSrsTab('actors')" class="tab-btn" id="tab-btn-actors">Actors</button>
+                                <button onclick="switchSrsTab('functional')" class="tab-btn" id="tab-btn-functional">Functional</button>
+                                <button onclick="switchSrsTab('nonfunctional')" class="tab-btn" id="tab-btn-nonfunctional">Non-Func</button>
+                                <button onclick="switchSrsTab('constraints')" class="tab-btn" id="tab-btn-constraints">Constraints</button>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content Viewer -->
+                        <div id="srs-tab-content" class="min-h-[260px]">
+                            <div class="flex flex-col items-center justify-center h-60 text-slate-500">
+                                <i class="fa-solid fa-folder-open text-4xl mb-3 opacity-30"></i>
+                                <p class="text-xs">No active SRS document loaded. Click "New Application Idea" to start.</p>
+                            </div>
+                        </div>
+
+                        <!-- Stakeholder Refinement Action Bar -->
+                        <div class="mt-6 pt-4 border-t border-slate-800/80 bg-slate-900/40 p-4 rounded-xl space-y-2">
+                            <div class="flex justify-between items-center">
+                                <h4 class="text-xs font-semibold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-indigo-400"></i> Stakeholder Requirement Refinement Agent
+                                </h4>
+                                <span class="text-[10px] text-slate-400 font-mono">Dynamic Dependency Alignment</span>
+                            </div>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <input type="text" id="refinement-input" placeholder="e.g. Change payment gateway to Razorpay, or enable 2FA authentication..." class="input-text flex-1">
+                                <button onclick="submitStakeholderRefinement()" class="btn-secondary whitespace-nowrap">
+                                    <i class="fa-solid fa-sync mr-1"></i> Refine Requirements
+                                </button>
+                            </div>
+                            <p class="text-[11px] text-slate-400">
+                                <i class="fa-solid fa-info-circle text-indigo-400 mr-1"></i> Any edit dynamically re-aligns linked functional requirements, assumptions, and API specs across the document.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Task Breakdown Kanban Board -->
+                    <div id="tasks-card" class="hidden card-glass p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-indigo-400"></i> Decomposed Engineering Tasks
+                            </h3>
+                            <span id="task-count-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">0 Tasks</span>
+                        </div>
+                        <div id="tasks-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="text-xs text-slate-500 italic col-span-2 text-center py-6 border border-dashed border-slate-800 rounded-xl">
+                                Tasks will be created by the Development Planning Agent after SRS approval.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Multi-Agent Generated Code Studio -->
+                    <div id="code-card" class="hidden card-glass p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 mb-4 border-b border-slate-800 gap-3">
+                            <div class="flex items-center gap-2">
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-indigo-300 flex items-center gap-2">
+                                    <i class="fa-solid fa-code text-indigo-400"></i> Generated Multi-Agent Code Studio
+                                </h3>
+                            </div>
+
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="download-repo-btn" onclick="downloadRepository()" class="hidden btn-success text-xs items-center gap-1.5">
+                                    <i class="fa-solid fa-file-zipper"></i> Download Repository (.zip)
+                                </button>
+                                <div class="flex flex-wrap gap-1" id="code-file-tabs">
+                                    <button class="tab-btn active">main.py</button>
+                                    <button class="tab-btn">auth.py</button>
+                                    <button class="tab-btn">schema.sql</button>
+                                    <button class="tab-btn">openapi.json</button>
+                                    <button class="tab-btn">App.jsx</button>
+                                    <button class="tab-btn">test_main.py</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="relative bg-slate-950 rounded-xl border border-slate-800 p-4 font-mono text-xs overflow-x-auto min-h-[260px] shadow-inner">
+                            <div class="absolute top-3 right-3 flex items-center gap-2 z-10">
+                                <button onclick="copyCurrentCode()" class="text-xs bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-1 rounded transition-all flex items-center gap-1">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <pre><code id="code-content" class="text-slate-300">// Generated backend microservices, SQL schemas, React UI, and tests will render here...</code></pre>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Column (1 col): RAG Store & Terminal Log Feed -->
+                <div class="space-y-6">
+
+                    <!-- Enterprise RAG Store Inspector -->
+                    <div class="card-glass p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-300 flex items-center gap-2">
+                                <i class="fa-solid fa-database text-cyan-400"></i> RAG Corporate Knowledge Base
+                            </h3>
+                            <span class="px-2 py-0.5 text-[10px] rounded font-mono bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                                Vector Retrieval
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 mb-3">
+                            Retrieved company policies and architecture guidelines injected into LLM context:
+                        </p>
+                        <div id="rag-container" class="space-y-2.5 max-h-[220px] overflow-y-auto pr-1">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Real-Time SSE Terminal Console -->
+                    <div class="card-glass p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-2">
+                                <i class="fa-solid fa-terminal text-emerald-400"></i> Real-Time Agent Log Feed
+                            </h3>
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                                <span class="text-[10px] font-mono text-slate-400">SSE Live Stream</span>
+                            </div>
+                        </div>
+                        <div id="terminal-logs" class="bg-slate-950/90 rounded-xl border border-slate-800/80 p-3.5 font-mono text-[11px] text-slate-300 h-[380px] overflow-y-auto space-y-1.5 shadow-inner">
+                            <div class="text-slate-500 italic">[System Initialized] Awaiting application prompt...</div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Clarification Questions Dialog Modal -->
+    <div id="clarification-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="card-glass max-w-2xl w-full p-6 space-y-5 border-indigo-500/40 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600/30 text-indigo-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-slate-100">Requirement Analyst Agent — Clarification Loop</h3>
+                        <p class="text-xs text-slate-400">Answer domain clarification points to eliminate ambiguity before SRS generation</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="clarification-questions-list" class="space-y-4 max-h-[360px] overflow-y-auto pr-1">
+                <!-- Dynamically populated -->
+            </div>
+
+            <div class="flex justify-end gap-3 pt-3 border-t border-slate-800">
+                <button onclick="submitClarifications()" class="btn-primary w-full sm:w-auto flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Answers & Generate SRS
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Application Idea Modal -->
+    <div id="new-project-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+        <div class="card-glass max-w-xl w-full p-6 space-y-4 border-indigo-500/40 shadow-2xl">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-base text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-400"></i> Natural Language Application Idea
+                </h3>
+                <button onclick="closeNewProjectModal()" class="text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Company / Organization Name</label>
+                    <input type="text" id="modal-company-name" placeholder="e.g. Acme Global Enterprise" class="input-text w-full">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold uppercase text-slate-400 mb-1">Application Description <span class="text-indigo-400">(your idea)</span></label>
+                    <textarea id="modal-idea-text" rows="4" class="input-text w-full font-sans" placeholder="Describe any software idea in plain language. e.g. Build an appointment booking system for a chain of dental clinics where patients can schedule, reschedule, and pay deposits online..."></textarea>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-3">
+                <button onclick="closeNewProjectModal()" class="btn-secondary">Cancel</button>
+                <button onclick="submitNewProject()" class="btn-primary flex items-center gap-2">
+                    <i class="fa-solid fa-bolt"></i> Launch Multi-Agent Workflow
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script src="/static/app.js"></script>
+</body>
+</html>

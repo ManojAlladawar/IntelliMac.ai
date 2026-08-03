@@ -1,0 +1,258 @@
+/* Premium Glassmorphism & Cyberpunk Design System for IntelliMac.ai */
+
+:root {
+    --bg-main: #020617;
+    --card-bg: rgba(15, 23, 42, 0.7);
+    --border-color: rgba(51, 65, 85, 0.65);
+    --indigo-glow: rgba(99, 102, 241, 0.3);
+    --violet-glow: rgba(139, 92, 246, 0.3);
+    --cyan-glow: rgba(6, 182, 212, 0.3);
+    --emerald-glow: rgba(16, 185, 129, 0.3);
+}
+
+body {
+    background-color: var(--bg-main);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(30, 27, 75, 0.6) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(15, 23, 42, 0.9) 0px, transparent 50%),
+        radial-gradient(at 50% 30%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Glassmorphism Containers */
+.card-glass {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
+    transition: all 0.25 ease;
+}
+
+.header-glass {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* Action Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+    transition: all 0.2s ease;
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(79, 70, 229, 0.6);
+}
+
+.btn-secondary {
+    background: rgba(30, 41, 59, 0.8);
+    color: #cbd5e1;
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    transition: all 0.2s ease;
+}
+.btn-secondary:hover {
+    background: rgba(51, 65, 85, 0.9);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: white;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    transition: all 0.2s ease;
+}
+.btn-success:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+}
+
+.btn-preset {
+    background: rgba(30, 41, 59, 0.6);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    color: #94a3b8;
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.625rem;
+    transition: all 0.2s ease;
+}
+.btn-preset:hover {
+    background: rgba(79, 70, 229, 0.25);
+    border-color: rgba(99, 102, 241, 0.5);
+    color: white;
+}
+
+.input-text {
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(51, 65, 85, 0.8);
+    border-radius: 0.75rem;
+    padding: 0.6rem 1rem;
+    color: #f8fafc;
+    font-size: 0.875rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+.input-text:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+/* Tabs */
+.tab-btn {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    color: #94a3b8;
+    transition: all 0.2s ease;
+}
+.tab-btn:hover {
+    color: white;
+}
+.tab-btn.active {
+    background: #312e81;
+    color: #a5b4fc;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.2);
+}
+
+/* LangGraph Node Visualizer */
+.node-step {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(51, 65, 85, 0.6);
+    border-radius: 0.875rem;
+    padding: 0.75rem 0.5rem;
+    text-align: center;
+    position: relative;
+    transition: all 0.3s ease;
+}
+.node-step .node-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0 auto 0.4rem auto;
+    border-radius: 9999px;
+    background: rgba(30, 41, 59, 0.8);
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+}
+.node-step .node-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    line-height: 1.15;
+}
+.node-step .node-agent {
+    font-size: 0.65rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.node-step.active {
+    background: rgba(49, 46, 129, 0.45);
+    border-color: #6366f1;
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+}
+.node-step.active .node-icon {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    color: white;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.8);
+}
+.node-step.active .node-title {
+    color: #a5b4fc;
+}
+
+.node-step.completed {
+    background: rgba(6, 78, 59, 0.35);
+    border-color: #10b981;
+}
+.node-step.completed .node-icon {
+    background: #10b981;
+    color: white;
+}
+.node-step.completed .node-title {
+    color: #6ee7b7;
+}
+
+/* Status Badges */
+.badge-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.status-idle {
+    background: rgba(30, 41, 59, 0.8);
+    color: #94a3b8;
+    border: 1px solid rgba(51, 65, 85, 0.8);
+}
+.status-idle .status-dot { background: #94a3b8; }
+
+.status-active {
+    background: rgba(49, 46, 129, 0.6);
+    color: #a5b4fc;
+    border: 1px solid rgba(99, 102, 241, 0.6);
+}
+.status-active .status-dot {
+    background: #818cf8;
+    box-shadow: 0 0 10px #818cf8;
+    animation: pulse 1.5s infinite;
+}
+
+.status-complete {
+    background: rgba(6, 78, 59, 0.6);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.6);
+}
+.status-complete .status-dot { background: #34d399; }
+
+.status-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(1.2); }
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(51, 65, 85, 0.7);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.6);
+}

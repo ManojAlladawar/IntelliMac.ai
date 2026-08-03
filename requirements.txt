@@ -1,0 +1,12 @@
+# IntelliMac.ai — SDLC Automation Platform
+# Core runtime dependencies
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.2
+httpx>=0.27
+python-dotenv>=1.0
+langgraph>=1.0
+
+# Development / testing
+pytest>=8.0

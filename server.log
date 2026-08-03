@@ -1,0 +1,74 @@
+INFO:     Started server process [10025]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+===========================================================================
+🚀 Launching IntelliMac.ai Platform - SDLC Automation System
+===========================================================================
+📍 Dashboard URL: http://localhost:8000
+📍 API Docs:      http://localhost:8000/docs
+===========================================================================
+INFO:     127.0.0.1:35278 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49796 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49810 - "GET /api/projects/1618885f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49814 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49824 - "DELETE /api/projects/1618885f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49828 - "POST /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49842 - "GET /api/projects/567dad1e HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49846 - "POST /api/projects/567dad1e/clarify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36558 - "POST /api/projects/567dad1e/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45244 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45256 - "GET /api/projects/567dad1e/export HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41604 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41604 - "GET /static/styles.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:41604 - "GET /static/app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:41604 - "GET /api/rag/guidelines HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41606 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41618 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37398 - "POST /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37398 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37398 - "GET /api/projects/ad32cc92/stream HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35808 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35808 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35810 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40130 - "POST /api/projects/ad32cc92/clarify HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40130 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40142 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40130 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "POST /api/projects/ad32cc92/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41200 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41188 - "POST /api/projects/ad32cc92/approve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41188 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41188 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41188 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41188 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:41188 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53118 - "GET /api/projects/ad32cc92 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50858 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [10025]
